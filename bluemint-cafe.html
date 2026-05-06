@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blue Mint Cafe · PES University Road, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --mint:       #3ECFB2;
+  --mint-lt:    #A8EDE3;
+  --mint-pale:  #E4FAF6;
+  --mint-dk:    #1DA88F;
+  --navy:       #0D1F2D;
+  --navy-lt:    #152B3E;
+  --cream:      #FAFCFB;
+  --slate:      #546E7A;
+  --white:      #ffffff;
+  --glass:      rgba(255,255,255,0.08);
+  --glass-b:    rgba(62,207,178,0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  width:12px;height:12px;
+  background:var(--mint);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transition:transform .15s ease, width .2s, height .2s, background .2s;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid var(--mint);
+  border-radius:50%;opacity:.5;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transition:transform .35s ease, opacity .2s;
+  transform:translate(-50%,-50%);
+}
+body:hover .cursor{transform:translate(-50%,-50%) scale(1)}
+a:hover ~ .cursor, button:hover ~ .cursor{transform:translate(-50%,-50%) scale(2.5)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 56px;
+  transition:all .4s;
+}
+nav.scrolled{
+  background:rgba(13,31,45,.92);
+  backdrop-filter:blur(16px);
+  padding:14px 56px;
+  box-shadow:0 1px 0 rgba(62,207,178,.15);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--white);
+  letter-spacing:.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-dot{
+  width:8px;height:8px;
+  background:var(--mint);
+  border-radius:50%;
+  display:inline-block;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.6}}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);text-decoration:none;font-weight:500;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--mint);transform:scaleX(0);transition:transform .3s;
+}
+.nav-links a:hover{color:var(--mint);}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-reserve{
+  background:var(--mint);color:var(--navy);
+  padding:10px 26px;border-radius:100px;
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .25s;
+}
+.nav-reserve:hover{background:var(--mint-dk);color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(62,207,178,.35)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  text-align:center;padding:120px 40px 80px;
+}
+
+/* animated mesh background */
+.hero-mesh{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(62,207,178,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 30%, rgba(29,168,143,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(168,237,227,.08) 0%, transparent 60%);
+  animation:meshShift 10s ease-in-out infinite alternate;
+}
+@keyframes meshShift{
+  from{transform:scale(1) rotate(0deg)}
+  to{transform:scale(1.08) rotate(2deg)}
+}
+
+/* floating orbs */
+.orb{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle, rgba(62,207,178,.25) 0%, transparent 70%);
+  pointer-events:none;animation:orbFloat 8s ease-in-out infinite;
+}
+.orb1{width:400px;height:400px;top:-100px;left:-80px;animation-delay:0s}
+.orb2{width:300px;height:300px;bottom:-50px;right:-60px;animation-delay:-3s}
+.orb3{width:200px;height:200px;top:40%;right:15%;animation-delay:-5s}
+@keyframes orbFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-30px) scale(1.05)}
+}
+
+/* grid overlay */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(62,207,178,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62,207,178,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mint);font-weight:500;margin-bottom:28px;
+  border:1px solid rgba(62,207,178,.3);
+  padding:8px 20px;border-radius:100px;
+  background:rgba(62,207,178,.06);
+  animation:fadeDown .8s ease both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,7vw,6.5rem);
+  font-weight:700;line-height:1.04;
+  color:var(--white);margin-bottom:12px;
+  animation:fadeUp .9s .15s ease both;
+}
+.hero-title .mint-word{color:var(--mint)}
+.hero-title .italic-word{font-style:italic;color:var(--mint-lt)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-sub{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  font-style:italic;color:rgba(255,255,255,.45);
+  margin-bottom:48px;letter-spacing:.01em;
+  animation:fadeUp .9s .3s ease both;
+}
+
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .45s ease both;
+}
+.btn-mint{
+  background:var(--mint);color:var(--navy);
+  padding:15px 40px;border-radius:100px;
+  font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;
+  box-shadow:0 0 0 0 rgba(62,207,178,.4);
+}
+.btn-mint:hover{
+  background:var(--mint-dk);color:#fff;
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(62,207,178,.35);
+}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);
+  padding:15px 40px;border-radius:100px;
+  font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;backdrop-filter:blur(8px);
+  background:rgba(255,255,255,.04);
+}
+.btn-outline:hover{border-color:var(--mint);color:var(--mint);background:rgba(62,207,178,.06)}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.3);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  animation:fadeUp 1s .8s ease both;
+}
+.scroll-line{
+  width:1px;height:48px;background:linear-gradient(to bottom, rgba(62,207,178,.6), transparent);
+  animation:scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── STATS STRIP ── */
+.stats-strip{
+  background:var(--mint);
+  padding:28px 80px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item{
+  text-align:center;padding:0 20px;
+  border-right:1px solid rgba(13,31,45,.15);
+}
+.stat-item:last-child{border-right:none}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--navy);line-height:1;
+}
+.stat-l{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(13,31,45,.6);margin-top:5px;
+}
+
+/* ── VIBE SECTION ── */
+.vibe{
+  display:grid;grid-template-columns:1fr 1fr;min-height:90vh;
+}
+.vibe-visual{
+  background:var(--navy-lt);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.vibe-visual-inner{
+  width:320px;height:400px;
+  background:linear-gradient(160deg, var(--mint) 0%, var(--navy) 100%);
+  border-radius:160px 160px 20px 20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9rem;position:relative;z-index:2;
+  box-shadow:0 40px 80px rgba(0,0,0,.4), 0 0 80px rgba(62,207,178,.2);
+  animation:cardFloat 5s ease-in-out infinite;
+}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.vibe-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(62,207,178,.15);
+}
+.vr1{width:500px;height:500px}
+.vr2{width:360px;height:360px}
+.vr3{width:220px;height:220px}
+
+.vibe-content{
+  padding:80px 72px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--cream);
+}
+.tag{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mint-dk);font-weight:600;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.tag::before{content:'';width:28px;height:1.5px;background:var(--mint)}
+h2.big{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.8vw,3.2rem);
+  line-height:1.15;margin-bottom:22px;color:var(--navy);
+}
+h2.big em{font-style:italic;color:var(--mint-dk)}
+.body-text{
+  font-size:.95rem;line-height:1.8;color:var(--slate);margin-bottom:36px;
+}
+.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.pill{
+  border:1px solid rgba(62,207,178,.35);
+  color:var(--mint-dk);
+  padding:8px 18px;border-radius:100px;
+  font-size:.78rem;font-weight:500;letter-spacing:.04em;
+  background:rgba(62,207,178,.06);
+  transition:all .2s;
+}
+.pill:hover{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+
+/* ── MENU ── */
+.menu{padding:100px 80px;background:var(--navy);position:relative;overflow:hidden}
+.menu::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(62,207,178,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 100% 0%, rgba(29,168,143,.06) 0%, transparent 60%);
+}
+.menu-header{text-align:center;margin-bottom:64px;position:relative}
+.menu-header .tag{justify-content:center}
+.menu-header .tag::before{display:none}
+.menu-header h2.big{color:var(--white)}
+.menu-header h2.big em{color:var(--mint)}
+.menu-header p{color:rgba(255,255,255,.4);font-size:.92rem;max-width:440px;margin:0 auto;line-height:1.7}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;position:relative;
+}
+.menu-item{
+  background:var(--glass);
+  border:1px solid rgba(62,207,178,.1);
+  border-radius:16px;padding:28px;
+  transition:all .35s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.menu-item::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--mint), transparent);
+  opacity:0;transition:opacity .3s;
+}
+.menu-item:hover{
+  background:rgba(62,207,178,.08);
+  border-color:rgba(62,207,178,.3);
+  transform:translateY(-4px);
+  box-shadow:0 20px 48px rgba(0,0,0,.3), 0 0 24px rgba(62,207,178,.08);
+}
+.menu-item:hover::before{opacity:1}
+.item-emoji{font-size:2.8rem;margin-bottom:16px;display:block}
+.item-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--white);margin-bottom:8px;
+}
+.item-desc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:18px}
+.item-footer{display:flex;align-items:center;justify-content:space-between}
+.item-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;color:var(--mint);
+}
+.item-badge{
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(62,207,178,.15);color:var(--mint-lt);
+  padding:4px 10px;border-radius:100px;font-weight:500;
+}
+
+/* ── GALLERY ── */
+.gallery{padding:100px 80px;background:var(--cream)}
+.gallery-header{text-align:center;margin-bottom:56px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:220px 220px;
+  gap:16px;
+}
+.g-card{
+  border-radius:16px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;transition:transform .4s;cursor:pointer;
+  position:relative;
+}
+.g-card:hover{transform:scale(1.02)}
+.g-card::after{
+  content:attr(data-label);
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top, rgba(13,31,45,.85) 0%, transparent 100%);
+  color:rgba(255,255,255,.9);
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:32px 20px 16px;
+  font-family:'Outfit',sans-serif;font-weight:500;
+}
+.g1{grid-row:1/3;background:linear-gradient(145deg,#0D3D33,#1DA88F)}
+.g2{background:linear-gradient(145deg,#0D2535,#1a5c7a)}
+.g3{background:linear-gradient(145deg,#1a3321,#2e7d52)}
+.g4{background:linear-gradient(145deg,#2d1b4e,#5c3d8f)}
+.g5{background:linear-gradient(145deg,#3d1b1b,#8f3d3d)}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:100px 80px;background:var(--mint-pale)}
+.testimonials .menu-header{text-align:center;margin-bottom:56px}
+.testimonials .menu-header h2.big{color:var(--navy)}
+.testimonials .menu-header em{color:var(--mint-dk)}
+.testimonials .menu-header p{color:var(--slate)}
+.test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test-card{
+  background:var(--white);
+  border-radius:16px;padding:32px;
+  box-shadow:0 4px 24px rgba(13,31,45,.06);
+  transition:transform .3s, box-shadow .3s;
+}
+.test-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(13,31,45,.1)}
+.test-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.test-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--mint),var(--navy));
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.test-nm{font-weight:600;font-size:.9rem;color:var(--navy)}
+.test-rt{color:var(--mint);font-size:.85rem;margin-top:2px}
+.test-q{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1rem;
+  color:var(--slate);line-height:1.65;
+}
+.test-q::before{content:'"';font-size:2rem;color:var(--mint-lt);line-height:0;vertical-align:-.5em;margin-right:4px}
+
+/* ── VISIT ── */
+.visit{display:grid;grid-template-columns:1fr 1fr;min-height:55vh}
+.visit-left{
+  background:var(--navy);
+  padding:80px 72px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.visit-left .tag::before{background:var(--mint)}
+.visit-left h2.big{color:var(--white)}
+.visit-left h2.big em{color:var(--mint)}
+.visit-left .body-text{color:rgba(255,255,255,.45)}
+.info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.info-b{padding:20px;background:var(--glass);border:1px solid rgba(62,207,178,.12);border-radius:12px}
+.info-b-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+.info-b-val{font-size:1rem;color:var(--white);font-weight:500}
+.info-b-sub{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:3px}
+
+.visit-right{
+  background:
+    repeating-linear-gradient(0deg,rgba(62,207,178,.04) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,rgba(62,207,178,.04) 0 1px,transparent 1px 64px),
+    var(--navy-lt);
+  display:flex;align-items:center;justify-content:center;
+  padding:60px;
+}
+.map-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(62,207,178,.2);
+  border-radius:20px;padding:40px;text-align:center;
+  backdrop-filter:blur(8px);max-width:300px;
+}
+.map-icon{font-size:3rem;margin-bottom:16px}
+.map-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white)}
+.map-addr{font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6;margin-top:8px}
+.map-btn{
+  display:inline-block;margin-top:22px;
+  background:var(--mint);color:var(--navy);
+  padding:12px 28px;border-radius:100px;
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:all .25s;
+}
+.map-btn:hover{background:var(--mint-dk);color:#fff;box-shadow:0 8px 24px rgba(62,207,178,.3)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);
+  padding:56px 80px 36px;
+  border-top:1px solid rgba(62,207,178,.08);
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  gap:48px;margin-bottom:48px;
+}
+.footer-brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;color:var(--white);margin-bottom:10px;
+}
+.footer-brand-name span{color:var(--mint)}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.35);line-height:1.6}
+.footer-col h4{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:16px;
+}
+.footer-col a{
+  display:block;font-size:.85rem;color:rgba(255,255,255,.45);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;
+}
+.footer-col a:hover{color:var(--mint-lt)}
+.footer-col p{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:8px}
+.footer-col p a{display:inline;color:var(--mint);text-decoration:none}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:28px;display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.25)}
+.domain-tag{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mint);border:1px solid rgba(62,207,178,.25);
+  padding:6px 16px;border-radius:100px;
+}
+
+/* ── SCROLL REVEAL ── */
+.sr{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.sr.in{opacity:1;transform:none}
+.sr-delay-1{transition-delay:.1s}
+.sr-delay-2{transition-delay:.2s}
+.sr-delay-3{transition-delay:.3s}
+.sr-delay-4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .stats-strip{padding:24px;grid-template-columns:repeat(2,1fr);gap:16px}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(13,31,45,.1);padding-bottom:16px}
+  .vibe{grid-template-columns:1fr}
+  .vibe-visual{height:300px}
+  .vibe-content{padding:48px 28px}
+  .menu{padding:60px 24px}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .gallery{padding:60px 24px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g1{grid-row:auto}
+  .testimonials{padding:60px 24px}
+  .test-row{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .visit-left{padding:48px 28px}
+  .visit-right{display:none}
+  footer{padding:48px 24px 28px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo"><span class="logo-dot"></span> Blue Mint Cafe</div>
+  <ul class="nav-links">
+    <li><a href="#vibe">Our Vibe</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:+917899993369" class="nav-reserve">Reserve a Spot</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🌿 Freshly brewed · PES University Road · Bengaluru</div>
+    <h1 class="hero-title">
+      <span class="mint-word">Blue</span> Mint<br>
+      <span class="italic-word">Cafe</span>
+    </h1>
+    <p class="hero-sub">Where every sip feels like a breath of fresh air</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-mint">Explore Menu</a>
+      <a href="#visit" class="btn-outline">Find Us →</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-n">★ 5.0</div><div class="stat-l">Google Rating</div></div>
+  <div class="stat-item"><div class="stat-n">100%</div><div class="stat-l">Fresh Ingredients</div></div>
+  <div class="stat-item"><div class="stat-n">All Day</div><div class="stat-l">Open Every Day</div></div>
+  <div class="stat-item"><div class="stat-n">∞</div><div class="stat-l">Good Vibes</div></div>
+</div>
+
+<!-- VIBE SECTION -->
+<section class="vibe" id="vibe">
+  <div class="vibe-visual">
+    <div class="vr vr3"></div>
+    <div class="vr vr2"></div>
+    <div class="vr vr1"></div>
+    <div class="vibe-visual-inner">🌿</div>
+  </div>
+  <div class="vibe-content">
+    <p class="tag sr">Our Story</p>
+    <h2 class="big sr sr-delay-1">A Hidden Gem<br>Near <em>PES Campus</em></h2>
+    <p class="body-text sr sr-delay-2">
+      Tucked away on PES University Road, Blue Mint Cafe is Bengaluru's 
+      best-kept secret. We believe great coffee doesn't need to shout — 
+      it just needs to be <em style="font-style:italic;color:var(--mint-dk)">genuinely good</em>. 
+      Every cup is brewed with intention, every bite made from scratch.
+    </p>
+    <div class="pill-list sr sr-delay-3">
+      <span class="pill">🌿 Fresh Brews</span>
+      <span class="pill">🧁 House Bakes</span>
+      <span class="pill">📚 Study-Friendly</span>
+      <span class="pill">🎵 Chill Music</span>
+      <span class="pill">🌱 Veg Options</span>
+      <span class="pill">❄️ Cold Drinks</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <p class="tag sr">What We Serve</p>
+    <h2 class="big sr sr-delay-1">Our <em>Signature</em> Menu</h2>
+    <p class="sr sr-delay-2">Simple, fresh, and always made with love. Nothing frozen, nothing rushed.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item sr">
+      <span class="item-emoji">🍵</span>
+      <div class="item-name">Mint Green Tea</div>
+      <div class="item-desc">Our namesake brew — fresh mint leaves steeped in premium green tea with a hint of honey.</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 65</span>
+        <span class="item-badge">Signature</span>
+      </div>
+    </div>
+    <div class="menu-item sr sr-delay-1">
+      <span class="item-emoji">☕</span>
+      <div class="item-name">Artisan Cold Brew</div>
+      <div class="item-desc">12-hour slow-steeped coffee, silky smooth and bold. Served over hand-cracked ice.</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 95</span>
+        <span class="item-badge">Best Seller</span>
+      </div>
+    </div>
+    <div class="menu-item sr sr-delay-2">
+      <span class="item-emoji">🥐</span>
+      <div class="item-name">Butter Croissant</div>
+      <div class="item-desc">Flaky, golden, baked fresh every morning. Perfect with your morning brew.</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 75</span>
+        <span class="item-badge">Fresh Daily</span>
+      </div>
+    </div>
+    <div class="menu-item sr sr-delay-1">
+      <span class="item-emoji">🧋</span>
+      <div class="item-name">Blue Mint Latte</div>
+      <div class="item-desc">Our house specialty — butterfly pea flower, mint, and oat milk. Turns colour as you stir!</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 110</span>
+        <span class="item-badge">Instagram ✨</span>
+      </div>
+    </div>
+    <div class="menu-item sr sr-delay-2">
+      <span class="item-emoji">🥪</span>
+      <div class="item-name">Campus Special Wrap</div>
+      <div class="item-desc">Grilled veggie & paneer wrap with mint chutney spread. A student favourite.</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 90</span>
+        <span class="item-badge">Popular</span>
+      </div>
+    </div>
+    <div class="menu-item sr sr-delay-3">
+      <span class="item-emoji">🍋</span>
+      <div class="item-name">Lemon Mint Cooler</div>
+      <div class="item-desc">House-pressed lemon, fresh mint, and sparkling water. The ultimate summer refresher.</div>
+      <div class="item-footer">
+        <span class="item-price">₹ 70</span>
+        <span class="item-badge">Refreshing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="tag sr" style="justify-content:center"><span style="width:0"></span>Our Space</p>
+    <h2 class="big sr sr-delay-1" style="text-align:center">A Place to <em>Breathe</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-card g1" data-label="The Main Space">🌿</div>
+    <div class="g-card g2" data-label="Brew Station">☕</div>
+    <div class="g-card g3" data-label="The Garden Corner">🌱</div>
+    <div class="g-card g4" data-label="Evening Vibes">🌙</div>
+    <div class="g-card g5" data-label="Sweet Corner">🧁</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="menu-header">
+    <p class="tag sr" style="justify-content:center;color:var(--mint-dk)"><span style="width:0"></span>Guest Love</p>
+    <h2 class="big sr sr-delay-1">What People Are <em>Saying</em></h2>
+    <p class="sr sr-delay-2">Straight from Google — real reviews from real people who found us.</p>
+  </div>
+  <div class="test-row">
+    <div class="test-card sr">
+      <div class="test-top">
+        <div class="test-av">😊</div>
+        <div><div class="test-nm">Ananya S.</div><div class="test-rt">★★★★★ Google</div></div>
+      </div>
+      <p class="test-q">Found this gem near PES! The blue mint latte literally changes colour when you stir it. Coffee is incredible and the vibe is so calm. My new study spot.</p>
+    </div>
+    <div class="test-card sr sr-delay-1">
+      <div class="test-top">
+        <div class="test-av">🙂</div>
+        <div><div class="test-nm">Rohit M.</div><div class="test-rt">★★★★★ Google</div></div>
+      </div>
+      <p class="test-q">Finally a cafe near campus that doesn't feel rushed. The cold brew is the best I've had in Bengaluru, no exaggeration. Small place but seriously underrated.</p>
+    </div>
+    <div class="test-card sr sr-delay-2">
+      <div class="test-top">
+        <div class="test-av">🤩</div>
+        <div><div class="test-nm">Preethi K.</div><div class="test-rt">★★★★★ Google</div></div>
+      </div>
+      <p class="test-q">The mint tea alone is worth the visit. Cosy, quiet, and the staff are so warm. Can't believe more people don't know about this place!</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-left">
+    <p class="tag sr">Come Find Us</p>
+    <h2 class="big sr sr-delay-1">Your Table<br>is <em>Waiting</em></h2>
+    <p class="body-text sr sr-delay-2">
+      Right on PES University Road — easy to reach, hard to leave. 
+      Whether you're here for a quick coffee or a long afternoon, we'll make it count.
+    </p>
+    <div class="info-blocks sr sr-delay-3">
+      <div class="info-b">
+        <div class="info-b-label">Address</div>
+        <div class="info-b-val">WGMP+XJC</div>
+        <div class="info-b-sub">PES University Rd, Bengaluru</div>
+      </div>
+      <div class="info-b">
+        <div class="info-b-label">Phone</div>
+        <div class="info-b-val"><a href="tel:+917899993369" style="color:var(--mint);text-decoration:none">+91 78999 93369</a></div>
+        <div class="info-b-sub">Call anytime</div>
+      </div>
+      <div class="info-b">
+        <div class="info-b-label">Hours</div>
+        <div class="info-b-val">8 AM – 10 PM</div>
+        <div class="info-b-sub">Open Every Day</div>
+      </div>
+      <div class="info-b">
+        <div class="info-b-label">Rating</div>
+        <div class="info-b-val">★ 5.0 / 5</div>
+        <div class="info-b-sub">Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="visit-right">
+    <div class="map-card">
+      <div class="map-icon">📍</div>
+      <div class="map-name">Blue Mint Cafe</div>
+      <div class="map-addr">PES University Road<br>Bengaluru, Karnataka 560085</div>
+      <a href="https://www.google.com/maps" class="map-btn">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Blue <span>Mint</span> Cafe</div>
+      <p class="footer-tagline">Where every sip feels like a breath of fresh air.<br>PES University Road, Bengaluru.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#vibe">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 PES University Road, Bengaluru</p>
+      <p>📞 <a href="tel:+917899993369">+91 78999 93369</a></p>
+      <p>🕗 Open daily · 8 AM – 10 PM</p>
+      <p>🌐 <a href="#">www.bluemintcafe.in</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Blue Mint Cafe · Bengaluru · Website by Darshan</p>
+    <div class="domain-tag">bluemintcafe.in</div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animateRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing)}
+animateRing();
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
